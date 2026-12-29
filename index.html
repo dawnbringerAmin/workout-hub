@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Training Log — Amin &amp; Mohammad</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=1" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-dot amin-bg"></span>
+        <span class="brand-dot mohammad-bg"></span>
+        <div>
+          <h1 class="en-font">Training Log</h1>
+          <p id="last-updated" class="subtitle">در حال دریافت اطلاعات...</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="legend-pills">
+          <span class="pill pill-amin">Amin</span>
+          <span class="pill pill-mohammad">Mohammad</span>
+        </div>
+        <button id="refresh-btn" class="icon-btn" title="به‌روزرسانی زنده">↻</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="status-banner" class="status-banner hidden"></div>
+
+    <!-- بخش ۱: مقایسه و آمار ۷ روز اخیر -->
+    <section id="sec-overview" class="tab-section active">
+      <div class="section-head">
+        <h2>مقایسه ۷ روز اخیر</h2>
+        <span class="badge">Gym Only</span>
+      </div>
+
+      <div class="h2h-grid">
+        <article class="athlete-stat-card card-amin">
+          <div class="card-header">
+            <h3 class="en-font amin-text">Amin</h3>
+            <span id="amin-streak" class="streak-tag">۰ جلسه این هفته</span>
+          </div>
+          <div class="kpi-grid">
+            <div class="kpi-box">
+              <span class="kpi-label">جلسات</span>
+              <strong id="amin-sessions" class="kpi-val en-font">0</strong>
+            </div>
+            <div class="kpi-box">
+              <span class="kpi-label">مجموع ست</span>
+              <strong id="amin-sets" class="kpi-val en-font">0</strong>
+            </div>
+            <div class="kpi-box">
+              <span class="kpi-label">حجم کل (kg)</span>
+              <strong id="amin-volume" class="kpi-val en-font">0</strong>
+            </div>
+            <div class="kpi-box">
+              <span class="kpi-label">رکوردها (PR)</span>
+              <strong id="amin-prs" class="kpi-val en-font">0</strong>
+            </div>
+          </div>
+        </article>
+
+        <article class="athlete-stat-card card-mohammad">
+          <div class="card-header">
+            <h3 class="en-font mohammad-text">Mohammad</h3>
+            <span id="mohammad-streak" class="streak-tag">۰ جلسه این هفته</span>
+          </div>
+          <div class="kpi-grid">
+            <div class="kpi-box">
+              <span class="kpi-label">جلسات</span>
+              <strong id="mohammad-sessions" class="kpi-val en-font">0</strong>
+            </div>
+            <div class="kpi-box">
+              <span class="kpi-label">مجموع ست</span>
+              <strong id="mohammad-sets" class="kpi-val en-font">0</strong>
+            </div>
+            <div class="kpi-box">
+              <span class="kpi-label">حجم کل (kg)</span>
+              <strong id="mohammad-volume" class="kpi-val en-font">0</strong>
+            </div>
+            <div class="kpi-box">
+              <span class="kpi-label">رکوردها (PR)</span>
+              <strong id="mohammad-prs" class="kpi-val en-font">0</strong>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="panel compare-bars-panel">
+        <h3 class="panel-title">مقایسه حجم و ست‌های ۴ هفته اخیر</h3>
+        <div id="weekly-bars" class="weekly-bars"></div>
+      </div>
+    </section>
+
+    <!-- بخش ۲: آناتومی عضلات (SVG) -->
+    <section id="sec-anatomy" class="tab-section">
+      <div class="section-head wrap-head">
+        <div>
+          <h2>نقشه عضلات بدن</h2>
+          <p class="muted-note">روی هر عضله کلیک یا لمس کن تا جزئیات ست‌ها و حرکاتش باز بشه</p>
+        </div>
+
+        <div class="mode-switcher" role="tablist" aria-label="حالت نمایش عضلات">
+          <button class="mode-btn active" data-mode="weekly">Weekly Load</button>
+          <button class="mode-btn" data-mode="recovery">Recovery</button>
+          <button class="mode-btn" data-mode="monthly">Monthly</button>
+        </div>
+      </div>
+
+      <div id="anatomy-legend" class="anatomy-legend"></div>
+
+      <!-- سوییچ مخصوص موبایل -->
+      <div class="mobile-athlete-switch">
+        <button class="mob-ath-btn active amin-btn" data-athlete="amin">Amin</button>
+        <button class="mob-ath-btn mohammad-btn" data-athlete="mohammad">Mohammad</button>
+      </div>
+
+      <div class="anatomy-dual-grid">
+        <article id="anatomy-card-amin" class="panel anatomy-card card-amin mobile-visible">
+          <div class="anatomy-card-head">
+            <h3 class="en-font amin-text">Amin</h3>
+            <span id="amin-muscle-summary" class="muted-small">۰ عضله فعال</span>
+          </div>
+          <div class="svg-pair">
+            <div class="svg-slot">
+              <span class="view-tag en-font">Front</span>
+              <div id="svg-amin-front" class="body-canvas"></div>
+            </div>
+            <div class="svg-slot">
+              <span class="view-tag en-font">Back</span>
+              <div id="svg-amin-back" class="body-canvas"></div>
+            </div>
+          </div>
+        </article>
+
+        <article id="anatomy-card-mohammad" class="panel anatomy-card card-mohammad">
+          <div class="anatomy-card-head">
+            <h3 class="en-font mohammad-text">Mohammad</h3>
+            <span id="mohammad-muscle-summary" class="muted-small">۰ عضله فعال</span>
+          </div>
+          <div class="svg-pair">
+            <div class="svg-slot">
+              <span class="view-tag en-font">Front</span>
+              <div id="svg-mohammad-front" class="body-canvas"></div>
+            </div>
+            <div class="svg-slot">
+              <span class="view-tag en-font">Back</span>
+              <div id="svg-mohammad-back" class="body-canvas"></div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- کارت جزئیات عضله انتخاب‌شده -->
+      <div id="muscle-detail-panel" class="panel muscle-detail hidden">
+        <div class="muscle-detail-head">
+          <div>
+            <span id="md-athlete-badge" class="pill"></span>
+            <h3 id="md-muscle-name" class="en-font"></h3>
+          </div>
+          <button id="md-close" class="icon-btn small-btn" title="بستن">✕</button>
+        </div>
+        <div id="md-stats" class="md-stats"></div>
+        <div id="md-exercises" class="md-exercises"></div>
+      </div>
+    </section>
+
+    <!-- بخش ۳: تقویم شمسی و نمودار رشد حرکات -->
+    <section id="sec-calendar" class="tab-section">
+      <div class="cal-chart-grid">
+        <div class="panel">
+          <div class="calendar-header">
+            <button id="cal-prev" class="icon-btn small-btn" title="ماه قبل">‹</button>
+            <h2 id="cal-title">تقویم شمسی</h2>
+            <button id="cal-next" class="icon-btn small-btn" title="ماه بعد">›</button>
+          </div>
+
+          <div class="cal-weekdays">
+            <span>ش</span><span>ی</span><span>د</span><span>س</span><span>چ</span><span>پ</span><span>ج</span>
+          </div>
+          <div id="cal-grid" class="cal-grid"></div>
+
+          <div class="cal-legend">
+            <span><i class="dot amin-bg"></i> Amin</span>
+            <span><i class="dot mohammad-bg"></i> Mohammad</span>
+            <span><i class="dot dual-bg"></i> هر دو</span>
+          </div>
+
+          <div id="cal-day-detail" class="cal-day-detail hidden"></div>
+        </div>
+
+        <div class="panel">
+          <div class="section-head">
+            <h2>رشد حرکات و رکوردها</h2>
+          </div>
+
+          <div class="progress-controls">
+            <select id="prog-athlete" class="select-input en-font">
+              <option value="amin">Amin</option>
+              <option value="mohammad">Mohammad</option>
+            </select>
+            <select id="prog-exercise" class="select-input en-font">
+              <option value="">انتخاب حرکت...</option>
+            </select>
+          </div>
+
+          <div id="prog-chart-box" class="prog-chart-box">
+            <p class="empty-note">پس از ثبت تمرین، نمودار رشد تخمینی 1RM و بیشترین وزنه اینجا نمایش داده می‌شه.</p>
+          </div>
+
+          <h3 class="panel-title" style="margin-top: 18px;">PR Board (بهترین رکوردها)</h3>
+          <div id="pr-board-list" class="pr-board-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- بخش ۴: تاریخچه تمرین‌ها -->
+    <section id="sec-history" class="tab-section">
+      <div class="section-head wrap-head">
+        <h2>تاریخچه تمرین‌های باشگاه</h2>
+        <div class="history-filters">
+          <button class="filter-btn active" data-filter="all">همه</button>
+          <button class="filter-btn" data-filter="amin">Amin</button>
+          <button class="filter-btn" data-filter="mohammad">Mohammad</button>
+        </div>
+      </div>
+
+      <div id="history-list" class="history-list"></div>
+    </section>
+  </main>
+
+  <!-- نوار ناوبری پایین صفحه مخصوص گوشی -->
+  <nav class="mobile-nav" aria-label="منوی موبایل">
+    <button class="nav-item active" data-target="sec-overview">
+      <span>📊</span><small>مقایسه</small>
+    </button>
+    <button class="nav-item" data-target="sec-anatomy">
+      <span>💪</span><small>آناتومی</small>
+    </button>
+    <button class="nav-item" data-target="sec-calendar">
+      <span>📅</span><small>تقویم</small>
+    </button>
+    <button class="nav-item" data-target="sec-history">
+      <span>📝</span><small>تاریخچه</small>
+    </button>
+  </nav>
+
+  <script src="body-muscles.umd.min.js"></script>
+  <script src="app.js?v=1"></script>
+</body>
+</html>
